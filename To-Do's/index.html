@@ -7,22 +7,21 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="main-container">
-      <div class="header">
+    <main class="main-container">
+      <header class="header">
         <h1>My To-Do List</h1>
-      </div>
+      </header>
 
-      <div class="input-area">
-        <input type="text" id="todo-input" placeholder="Add a new task" />
-        <button class="add-btn">Add</button>
-      </div>
+      <form class="input-area">
+        <input type="text" id="todo-input" aria-label="New task" placeholder="Add a new task" maxlength="200" autocomplete="off" />
+        <button type="submit" class="add-btn">Add</button>
+      </form>
 
-      <div class="task-container">
-   
-        </div>
-        <!-- More tasks can go here -->
-      </div>
-    </div>
+      <p class="storage-status" role="status" hidden>Changes couldn't be saved in this browser. Your tasks may disappear when you reload.</p>
+      <p class="task-count" aria-live="polite"></p>
+      <div class="task-container" aria-label="Tasks"></div>
+      <p class="empty-state">No tasks yet. Add one above to get started.</p>
+    </main>
+    <script src="script.js"></script>
   </body>
-  <script src="script.js"></script>
 </html>

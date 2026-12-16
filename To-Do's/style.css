@@ -1,4 +1,3 @@
-/* General reset */
 * {
   margin: 0;
   padding: 0;
@@ -11,14 +10,15 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 16px;
 }
 
 .main-container {
   background-color: white;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 400px;
+  width: min(400px, 100%);
   padding: 20px;
 }
 
@@ -30,12 +30,13 @@ body {
 
 .input-area {
   display: flex;
-  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 20px;
 }
 
 .input-area input {
-  width: 75%;
+  flex: 1;
+  min-width: 0;
   padding: 10px;
   font-size: 16px;
   border: 1px solid #ccc;
@@ -43,7 +44,7 @@ body {
 }
 
 .input-area button {
-  width: 20%;
+  flex: 0 0 auto;
   padding: 10px;
   background-color: #4caf50;
   color: white;
@@ -63,19 +64,25 @@ body {
 
 .task {
   display: flex;
-  justify-content: space-between;
+  gap: 10px;
   align-items: center;
   padding: 10px;
   border-bottom: 1px solid #ccc;
 }
 
-.task span {
+.task-text {
   flex: 1;
-  margin-left: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .task input[type="checkbox"] {
-  margin-right: 10px;
+  flex: 0 0 auto;
+}
+
+.task.completed .task-text {
+  text-decoration: line-through;
+  color: #777;
 }
 
 .delete-btn {
@@ -91,6 +98,26 @@ body {
   background-color: #f44336;
 }
 
-.task .span {
-  overflow-wrap: break-word;
+.task-count, .empty-state, .storage-status {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.task-count {
+  margin-bottom: 8px;
+}
+
+.empty-state {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.storage-status {
+  color: #a02824;
+  margin-bottom: 12px;
+}
+
+[hidden] {
+  display: none !important;
 }
